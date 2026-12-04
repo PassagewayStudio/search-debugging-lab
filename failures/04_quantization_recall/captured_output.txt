@@ -1,0 +1,18 @@
+# captured: 2026-12-04T20:34:05+00:00
+# qdrant server: 1.20.3  |  qdrant-client: 1.20.0
+# python: 3.12.16  |  macOS-27.2.1-arm64-arm-64bit
+
+corpus=4900 vectors, queries=100 (held out)
+
+[none] points=4900 indexed_vectors=4900
+[scalar_int8] points=4900 indexed_vectors=4608
+[binary] points=4900 indexed_vectors=4608
+
+collection   search params              recall@10   p50 ms   p95 ms
+none         hnsw_ef=128                    1.000     3.57     4.02
+none         hnsw_ef=4                      0.964     2.99     3.85
+scalar_int8  default, rescore               1.000     2.46     3.38
+scalar_int8  no rescore                     0.953     2.89     3.82
+binary       default, rescore               0.856     2.88     3.55
+binary       no rescore, hnsw_ef=4          0.559     2.71     3.68
+binary       rescore, oversampling=3        0.969     2.86     3.31

@@ -1,0 +1,30 @@
+# captured: 2026-12-04T20:45:21+00:00
+# qdrant server: 1.20.3  |  qdrant-client: 1.20.0
+# python: 3.12.16  |  macOS-27.2.1-arm64-arm-64bit
+
+--- query a collection that does not exist ('articlez')
+exception type : qdrant_client.http.exceptions.UnexpectedResponse
+http status    : 404
+response body  : {"status":{"error":"Not found: Collection `articlez` doesn't exist!"},"time":0.000034042}
+
+--- filter bucket='short' -> 3 results (no exception raised)
+    ['Delta', 'River Exe', 'Saint Lawrence River'] 
+
+--- filter buckett='short' -> 0 results (no exception raised)
+    [] 
+
+count with real field: 2336; count with typo'd field: 0
+
+--- query with a vector name that does not exist ('densee')
+exception type : qdrant_client.http.exceptions.UnexpectedResponse
+http status    : 400
+response body  : {"status":{"error":"Wrong input: Not existing vector name error: densee"},"time":0.000238292}
+
+--- order_by a payload field that has no index ('words')
+exception type : qdrant_client.http.exceptions.UnexpectedResponse
+http status    : 400
+response body  : {"status":{"error":"Wrong input: No range index for `order_by` key: `words`. Please create one to use `order_by`. Check https://qdrant.tech/documentation/concepts/indexing/#payload-index to see which payload schemas support Range conditions"},"time":0.00012675}
+
+--- diagnose: what fields does Qdrant think exist?
+indexed payload fields: ['text']
+fields in a real point: ['bucket', 'source', 'text', 'title', 'url', 'words']

@@ -1,0 +1,26 @@
+# captured: 2026-12-04T17:55:57+00:00
+# qdrant server: 1.20.3  |  qdrant-client: 1.20.0
+# python: 3.12.16  |  macOS-27.2.1-arm64-arm-64bit
+
+collection created: size=384, cosine
+
+--- upsert a 768-d vector into a 384-d collection
+exception type : qdrant_client.http.exceptions.UnexpectedResponse
+http status    : 400
+response body  : {"status":{"error":"Wrong input: Vector dimension error: expected dim: 384, got 768"},"time":0.000011417}
+
+--- query with a 768-d vector against a 384-d collection
+exception type : qdrant_client.http.exceptions.UnexpectedResponse
+http status    : 400
+response body  : {"status":{"error":"Wrong input: Vector dimension error: expected dim: 384, got 768"},"time":0.000353167}
+
+--- upsert an unnamed vector into a collection that only has a named vector 'dense'
+exception type : qdrant_client.http.exceptions.UnexpectedResponse
+http status    : 400
+response body  : {"status":{"error":"Wrong input: Not existing vector name error: "},"time":0.000610375}
+
+--- diagnose: collection config says
+{'dense': VectorParams(size=384, distance=<Distance.COSINE: 'Cosine'>, hnsw_config=None, quantization_config=None, on_disk=None, memory=None, datatype=None, multivector_config=None)}
+
+--- fix: upsert with the right name and size
+points_count = 1

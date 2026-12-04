@@ -1,0 +1,22 @@
+# captured: 2026-12-04T18:13:02+00:00
+# qdrant server: 1.20.3  |  qdrant-client: 1.20.0
+# python: 3.12.16  |  macOS-27.2.1-arm64-arm-64bit
+
+2000 real document vectors, 50 queries
+
+=== A: normalized vectors (as stored): top-10 overlap with cosine (1.00 = identical ranking)
+  dot    : mean overlap 1.00
+  euclid : mean overlap 1.00
+
+  example query = vector of doc 'Fishing hook'
+  cosine  top5: ['Fishing hook', 'Fishing rod', 'Carp', 'Fin', 'Arrow']
+  dot     top5: ['Fishing hook', 'Fishing rod', 'Carp', 'Fin', 'Arrow']
+
+=== B: same vectors, random per-doc norm 0.2-5.0 (unnormalized model): top-10 overlap with cosine (1.00 = identical ranking)
+  dot    : mean overlap 0.20
+  euclid : mean overlap 0.18
+
+  example query = vector of doc 'Fishing hook'
+  cosine  top5: ['Fishing hook', 'Fishing rod', 'Carp', 'Fin', 'Arrow']
+  dot     top5: ['Brush', 'Capillary', 'Teaspoon', 'Research', 'Golf']
+

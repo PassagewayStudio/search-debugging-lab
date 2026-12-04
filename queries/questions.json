@@ -1,0 +1,7 @@
+[
+  {"id": "q1", "text": "why is the sky blue", "kind": "natural-language question"},
+  {"id": "q2", "text": "largest desert on earth", "kind": "short factual"},
+  {"id": "q3", "text": "photosynthesis", "kind": "single exact keyword"},
+  {"id": "q4", "text": "how do airplanes stay in the air", "kind": "paraphrase (words differ from the article)"},
+  {"id": "q5", "text": "Treaty of Versailles", "kind": "named entity"}
+]

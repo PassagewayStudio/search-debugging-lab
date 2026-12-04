@@ -1,0 +1,21 @@
+# captured: 2026-12-04T20:52:53+00:00
+# qdrant server: 1.20.3  |  qdrant-client: 1.20.0
+# python: 3.12.16  |  macOS-27.2.1-arm64-arm-64bit
+
+after first load       : count = 3
+re-upsert SAME ids     : count = 3 | versions: [2, 2, 2]
+re-upsert NEW random ids: count = 6
+top-10 titles          : ['Doc 1', 'Doc 2', 'Doc 0', 'Doc 1', 'Doc 2', 'Doc 0'] (duplicates!)
+
+--- diagnose: group stored points by url
+  https://example.test/doc/0: 2 points, versions [2, 3]
+  https://example.test/doc/1: 2 points, versions [2, 3]
+  https://example.test/doc/2: 2 points, versions [2, 3]
+
+--- fix: deterministic id from the natural key, then delete the strays
+after fix, 2 more runs : count = 3 (one point per url, stable across runs)
+  versions stored: [12, 12, 12]
+
+--- partial update note: set_payload merges, upsert replaces the whole point
+set_payload keeps other fields: {'url': 'https://example.test/doc/0', 'version': 12, 'title': 'Doc 0', 'note': 'added'}
+upsert without 'version'/'note' drops them: {'url': 'https://example.test/doc/0'}

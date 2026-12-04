@@ -1,0 +1,16 @@
+# captured: 2026-12-04T19:58:49+00:00
+# qdrant server: 1.20.3  |  qdrant-client: 1.20.0
+# python: 3.12.16  |  macOS-27.2.1-arm64-arm-64bit
+
+synthetic data: 100000 random 384-d vectors, payload tenant_id in 0..999
+
+points=100000 indexed_vectors=96000 payload_schema={}
+
+filter matches 100 points
+BEFORE index: {'n': 100, 'p50_ms': 15.24, 'p95_ms': 16.52}  recall@10 vs exact (20 queries): 1.00
+
+created payload index on tenant_id (integer)
+
+AFTER index : {'n': 100, 'p50_ms': 2.6, 'p95_ms': 3.57}  recall@10 vs exact (20 queries): 1.00
+
+payload_schema now: {'tenant_id': PayloadIndexInfo(data_type=<PayloadSchemaType.INTEGER: 'integer'>, params=None, points=100000)}

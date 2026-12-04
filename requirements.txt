@@ -1,0 +1,7 @@
+qdrant-client>=1.15
+fastembed>=0.7
+datasets>=3.0
+numpy
+httpx
+pytest
+ruff

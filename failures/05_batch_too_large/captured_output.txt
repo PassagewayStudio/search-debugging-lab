@@ -1,0 +1,19 @@
+# captured: 2026-12-04T20:39:38+00:00
+# qdrant server: 1.20.3  |  qdrant-client: 1.20.0
+# python: 3.12.16  |  macOS-27.2.1-arm64-arm-64bit
+
+--- attempt: one request with 20000 points
+
+--- single upsert of 20000 points after 1.6s
+exception type : qdrant_client.http.exceptions.UnexpectedResponse
+http status    : 400
+response body  : {"status":{"error":"JSON payload (151657857 bytes) is larger than allowed (limit: 33554432 bytes)"},"time":0.0}
+
+points actually stored: 0 
+
+--- fix: batches. total time by batch size (same 20k points, fresh collection each time)
+ batch  seconds  points stored
+   100      3.1          20000
+   500      2.6          20000
+  1000      2.5          20000
+  2000      2.6          20000
